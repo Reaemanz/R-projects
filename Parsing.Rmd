@@ -27,3 +27,20 @@ guess_encoding(charToRaw(x1))
 guess_encoding(charToRaw(x2))
 ```
 
+```{r}
+fruits <- c('Mangoes', 'Strawberries', 'Oranges')
+parse_factor(fruits, levels = fruits)
+```
+# Data and datetime parsers
+
+```{r}
+library(hms)
+parse_time("01:10 am")
+```
+```{r}
+parse_date("01/02/15", "%m/%d/%y")
+```
+```{r}
+parse_date("1 janvier 2015", "%d %B %Y", locale = locale("fr"))
+```
+

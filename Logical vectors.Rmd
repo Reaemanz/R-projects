@@ -1,0 +1,34 @@
+---
+title: "Logical vectors"
+author: "Emmanuel Reagan Nsubuga"
+date: "2026-12-13"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Logical vectors
+
+```{r}
+library(tidyverse)
+#install.packages('nycflights13')
+library(nycflights13)
+
+```
+
+```{r}
+x <- c(1, 2, 3, 5, 7, 11, 13)
+x * 2
+x
+```
+```{r}
+df <- tibble(x)
+
+df1 <- df |> 
+  mutate(y=x*2)
+view(df)
+
+```
+

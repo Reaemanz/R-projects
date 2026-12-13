@@ -1,0 +1,63 @@
+---
+title: "readr"
+author: "EmmaReagan"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## readr
+
+```{r}
+
+library(readr)
+
+challenge <- read_csv(readr_example("challenge.csv"))
+View(challenge)
+```
+
+```{r}
+
+problems(challenge)
+```
+
+
+```{r}
+challenge <- read_csv(
+readr_example("challenge.csv"),
+        col_types = cols(
+          x = col_integer(),
+          y = col_character()
+            )
+        )
+
+```
+
+```{r}
+challenge <- read_csv(
+readr_example("challenge.csv"),
+    col_types = cols(
+      x = col_double(),
+      y = col_character()
+        )
+      )
+```
+
+
+```{r}
+problems(challenge)
+```
+
+
+```{r}
+challenge2 <- read_csv(
+readr_example("challenge.csv"),
+guess_max = 1001
+)
+```
+
+
+
