@@ -11,7 +11,7 @@ knitr::opts_chunk$set(echo = TRUE)
 
 ## Logical vectors
 
-```{r}
+```{r message=FALSE, warning=FALSE, paged.print=FALSE}
 library(tidyverse)
 #install.packages('nycflights13')
 library(nycflights13)
@@ -26,9 +26,32 @@ x
 ```{r}
 df <- tibble(x)
 
-df1 <- df |> 
-  mutate(y=x*2)
-view(df)
+df |> 
+  mutate(y=x*2) |> view()
 
 ```
+
+
+```{r}
+flights
+```
+
+```{r}
+flights |> 
+  filter(dep_time > 600 & dep_time < 2000 & abs(arr_delay) < 20) |> view()
+
+```
+
+```{r}
+flights |> 
+  mutate(
+    daytime = dep_time > 600 & dep_time < 2000,
+    approx_ontime = abs(arr_delay) < 20,
+    .keep = "used"
+  ) |> view()
+```
+
+
+
+
 
